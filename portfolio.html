@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pratiksha Shendkar — Portfolio</title>
+  <meta name="description" content="Personal portfolio of Pratiksha — web developer. Projects, skills and contact." />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:0f1724#; --muted:f7f8fb#; --accent:#7c3aed; --glass: rgba(255,255,255,0.04);
+      --light-bg: #f7f8fb; --light-card:#f7f8fb; --light-text:#0b1220;
+    }
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;color:var(--light-text);background:##f0f0f0;}
+    .container{max-width:1100px;margin:0 auto;padding:2rem}
+
+    
+    header{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+    .brand{display:flex;gap:.75rem;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;align-items:center;justify-content:center;font-weight:700;color:white}
+    nav{display:flex;gap:1rem}
+    nav a{color:var(--muted);text-decoration:none;padding:.35rem .6rem;border-radius:6px}
+    nav a:hover{color:white;background:var(--glass)}
+
+    .btn{background:var(--accent);color:white;padding:.55rem .9rem;border-radius:8px;border:none;cursor:pointer}
+    .btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:2rem;align-items:center;padding:2rem 0}
+    .intro h1{font-size:2rem;margin-bottom:.6rem}
+    .lead{color:var(--muted);margin-bottom:1rem}
+    .socials{display:flex;gap:.5rem}
+
+    .card{background:var(--card);padding:1rem;border-radius:14px;box-shadow: 0 6px 20px rgba(2,6,23,0.6)}
+    .profile{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;gap:1rem;padding:1rem}
+    .avatar{width:150px;height:150px;border-radius:14px;object-fit:cover;border:4px solid rgba(255,255,255,0.06)}
+
+    /* Sections */
+    section{margin-top:2rem}
+    .section-title{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+    .grid{display:grid;gap:1rem}
+
+    /* Skills */
+    .skills{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+    .skill{padding:.8rem;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+    .progress{height:8px;background:rgba(255,255,255,0.06);border-radius:999px;margin-top:.6rem;overflow:hidden}
+    .progress > span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#06b6d4)}
+
+    /* Projects */
+    .projects{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+    .proj-card{padding:1rem;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);display:flex;flex-direction:column;gap:.6rem}
+    .proj-card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+    .proj-meta{display:flex;justify-content:space-between;align-items:center}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    .contact-grid form{display:flex;flex-direction:column;gap:.6rem}
+    input,textarea{padding:.6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+    textarea{min-height:120px;resize:vertical}
+
+    footer{margin-top:2.5rem;padding:1rem 0;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      nav{display:none}
+      .mobile-nav{display:flex;gap:.5rem}
+      .contact-grid{grid-template-columns:1fr}
+    }
+
+    /* Small niceties */
+    .typewriter{display:inline-block;white-space:nowrap;overflow:hidden}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">PS</div>
+        <div>
+          <div style="font-weight:600">Pratiksha Shendkar</div>
+          <div style="font-size:12px;color:var(--muted)">Web Developer • Final Year Student</div>
+        </div>
+      </div>
+
+      <nav aria-label="Main Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div style="display:flex;gap:.6rem;align-items:center">
+                <div class="mobile-nav" style="display:none">
+          <button class="btn secondary" id="menuBtn">Menu</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="home" class="hero">
+        <div>
+          <div class="intro">
+            <h1>Hi, I’m <span style="color:var(--accent)">Pratiksha</span> 👋</h1>
+            <div class="lead">I build clean and responsive websites. <span class="typewriter" id="typewriter"></span></div>
+            <p class="lead">I am a final year student passionate about web development,Skilled in java python HTML,CSS,Cloud computing.</p>
+
+            <div style="display:flex;gap:.6rem;margin-top:1rem">
+              <a class="btn" href="#projects">View Projects</a>
+              <a class="btn secondary" href="#contact">Contact</a>
+            </div>
+
+            <div style="margin-top:1rem;display:flex;gap:.6rem;align-items:center" class="socials">
+              <a href="https://github.com/pratikshashendkar13" aria-label="GitHub" class="btn secondary">GitHub</a>
+              <a href="https://www.linkedin.com/in/pratiksha-shendkar-4b1912284" aria-label="LinkedIn" class="btn secondary">LinkedIn</a>
+              <a href="https://github.com/pratikshashendkar13/Resume-/blob/main/Pratiksha03.pdf" aria-label="Resume" class="btn secondary">Download Resume</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card profile">
+          <!-- Replace src with your photo path -->
+          <img src="https://media.licdn.com/dms/image/v2/D4D03AQFPxdcQa1MMSw/profile-displayphoto-shrink_800_800/B4DZYAv6aAHwAk-/0/1743769283529?e=1761782400&v=beta&t=rT_MjwwkUF_WWWnEmKc51RiDBMbCIcIgWzFGkbbBmCQ" alt="Pratiksha Shendkar" class="avatar">
+          <div style="text-align:center">
+            <div style="font-weight:600">Pratiksha Shendkar</div>
+            <div style="font-size:13px;color:var(--muted)">Front-end Developer</div>
+          </div>
+
+          <div style="display:flex;gap:.5rem;width:100%">
+            <div style="flex:1;text-align:center">
+              <div style="font-weight:700">3</div>
+              <div style="font-size:12px;color:var(--muted)">Projects</div>
+            </div>
+            <div style="flex:1;text-align:center">
+              <div style="font-weight:700">Intern</div>
+              <div style="font-size:12px;color:var(--muted)">Experience</div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about">
+        <div class="section-title"><h2>About Me</h2></div>
+        <div class="card" style="padding:1.25rem">
+          <p>I am a final year student pursuing Bsc Information Technology(IT). I have strong interest in Web Development and java programming.I enjoy building websites and learning new web technologies, which helps me stay creative and balanced.</p>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-title"><h2>Skills</h2></div>
+        <div class="grid skills">
+          <div class="skill card">
+            <div style="font-weight:600">HTML & CSS</div>
+            <div class="progress"><span style="width:75%"></span></div>
+          </div>
+          <div class="skill card">
+            <div style="font-weight:600">Java</div>
+            <div class="progress"><span style="width:85%"></span></div>
+          </div>
+          <div class="skill card">
+            <div style="font-weight:600">Python</div>
+            <div class="progress"><span style="width:70%"></span></div>
+          </div>
+          <div class="skill card">
+            <div style="font-weight:600">SQL</div>
+            <div class="progress"><span style="width:65%"></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-title"><h2>Projects</h2></div>
+        <div class="grid projects">
+          <article class="proj-card card">
+            <img src="https://Pictures:self photo.png=Pratiksha" alt="Avatar">
+            <div style="font-weight:600">Project One — Portfolio Template</div>
+            <div style="font-size:13px;color:var(--muted)">A responsive portfolio built with HTML, CSS and vanilla JavaScript.</div>
+            <div class="proj-meta">
+              <div style="font-size:12px;color:var(--muted)">HTML • CSS • JS</div>
+              <div style="display:flex;gap:.5rem">
+                <a class="btn secondary" href="#">Live</a>
+                <a class="btn" href="#">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="proj-card card">
+            <img src="https://via.placeholder.com/600x400.png?text=Project+2+Screenshot" alt="Project 2">
+            <div style="font-weight:600">Online Quiz App</div>
+            <div style="font-size:13px;color:var(--muted)">A small quiz application with timer and scoring.</div>
+            <div class="proj-meta">
+              <div style="font-size:12px;color:var(--muted)">HTML • CSS • JS</div>
+              <div style="display:flex;gap:.5rem">
+                <a class="btn secondary" href="#">Live</a>
+                <a class="btn" href="#">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class=" Smallest AI hackathon (mindmigo">
+            <img src="https://www.linkedin.com/posts/pratiksha-shendkar-4b1912284_mindamigo-hackathon-certificate-activity-7361435139207327745-KGRO?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEUwzUUBc6-mXfqi17WwNEBf_oje7EG2k5M" alt="Project 3">
+            <div style="font-weight:600">mindmigo</div>
+            <div style="font-size:13px;color:var(--muted)">A front-end UI for a mini website.</div>
+            <div class="proj-meta">
+              <div style="font-size:12px;color:var(--muted)">HTML • CSS • JS</div>
+              <div style="display:flex;gap:.5rem">
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="section-title"><h2>Contact</h2></div>
+        <div class="card contact-grid">
+          <div style="padding:1rem">
+            <h3>Get in touch</h3>
+            <p style="color:var(--muted)">Email: <a href="mailto:pratikshashendkar13@gmail.com.">pratikshashendkar.email.com</a></p>
+            <p style="color:var(--muted)">Location: Pune, India</p>
+            <div style="margin-top:1rem;display:flex;gap:.5rem">
+              <a class="btn secondary" href="https://www.linkedin.com/in/pratiksha-shendkar-4b1912284">LinkedIn</a>
+              <a class="btn secondary" href="https://github.com/pratikshashendkar13">GitHub</a>
+            </div>
+          </div>
+
+          <form id="contactForm" style="padding:1rem">
+            <label class="sr-only" for="name">Name</label>
+            <input id="name" name="name" placeholder="Your name" required>
+            <label class="sr-only" for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="Your email" required>
+            <label class="sr-only" for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Your message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+            <div id="formMsg" style="margin-top:.6rem;color:var(--muted)"></div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © Pratiksha Shendkar • Built with ❤ • 2025
+    </footer>
+  </div>
+
+  <script>
+    // Typewriter effect
+    (function(){
+      const words = ['Bsc IT student','Web Designer','Java Developer','Learner'];
+      let i=0, j=0, current='', isDeleting=false;
+      const el = document.getElementById('typewriter');
+      function tick(){
+        const word = words[i % words.length];
+        if(!isDeleting){
+          current = word.slice(0, j+1); j++; el.textContent = current;
+          if(j === word.length){ isDeleting=true; setTimeout(tick, 900); return; }
+        } else {
+          current = word.slice(0, j-1); j--; el.textContent = current;
+          if(j === 0){ isDeleting=false; i++; }
+        }
+        setTimeout(tick, isDeleting?80:120);
+      }
+      tick();
+    })();
+
+    
+    // Smooth scrolling for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+
+    // Simple contact form handler (demo)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = this.name.value.trim();
+      const email = this.email.value.trim();
+      const message = this.message.value.trim();
+      const msgEl = document.getElementById('formMsg');
+      if(!name || !email || !message){ msgEl.textContent = 'Please complete all fields.'; return; }
+
+     
+      // --- Option B: For demo, just show success and reset ---
+      msgEl.textContent = 'Message received. I will reply soon — this is a demo (configure EmailJS or backend).';
+      this.reset();
+    });
+
+    // Accessibility: focus outlines for keyboard users
+    (function(){
+      function handleFirstTab(e){
+        if(e.key === 'Tab'){
+          document.documentElement.classList.add('user-is-tabbing');
+          window.removeEventListener('keydown', handleFirstTab);
+        }
+      }
+      window.addEventListener('keydown', handleFirstTab);
+    })();
+  </script>
+</body>
+</html>
+
+
